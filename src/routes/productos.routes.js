@@ -7,4 +7,4 @@ router.route('/test').get(test);
 router.route('/').get(leerProductos).post(crearProducto)
 
 export default router;
-// clase 4 15min
+// clase 5 modulo 3 31min
