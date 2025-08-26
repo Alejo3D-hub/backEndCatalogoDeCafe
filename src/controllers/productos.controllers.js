@@ -37,4 +37,23 @@ export const crearProducto = async (req, res)=>{
     });
   }
 }
+
+export const leerProductosPorId = async (req, res) => {try {
+  // 1- obtener el parametro del request
+  console.log(req.params);
+  console.log(req.params.id);
+  // 2- pedir a moongoose que encuentre el producto con tal id
+  const productoBuscado = await Producto.findById(req.params.id);
+  if(!productoBuscado){
+    return res.status(404).json({ mensaje: "Producto no encontrado" });
+  } 
+  // 3- contestar al front
+  res.status(200).json(productoBuscado);
+} catch (error) {
+  console.error(error)
+  res.status(500).json({ mensaje: "Error al obtener el producto" }); 
+} 
+
+}
+
 // agregar funcion para editar Producto
