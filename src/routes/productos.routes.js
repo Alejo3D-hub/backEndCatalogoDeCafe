@@ -8,4 +8,4 @@ router.route('/').get(leerProductos).post(crearProducto)
 router.route('/:id').get(leerProductosPorId).delete(borrarProductoPorId).put(editarProductoPorId);
 
 export default router;
-// clase 6 modulo 3 15min
+// clase 69 modulo 3 28min revisar quizas mas adelante
