@@ -26,6 +26,7 @@ export const crearProducto = async (req, res) => {
     const nuevoProducto = new Producto(req.body);
     await nuevoProducto.save();
     // 4-enviar respuesta
+    console.log("📩 Llegó un POST con:", req.body);
     res.status(201).json({
       mensaje: "Producto creado correctamente",
     });
